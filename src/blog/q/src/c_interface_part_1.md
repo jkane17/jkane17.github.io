@@ -2,13 +2,13 @@
 
 ![Cover Image](./images/c_interface.webp "Cover Image")
 
-Q is fast, but sometimes you need to reach outside it: to call an existing C library, to speed up a hot loop, or to talk to a Q process from a C program. kdb+ supports all of this through its C API. A C function can be compiled into a shared library and loaded into a Q process with `2:`, and a standalone C program can create Q values and exchange them with Q processes by linking against KX's C API library.
+Q is fast, but sometimes you need to reach outside it: to call an existing C library, to [speed up a hot loop](https://jkane17.github.io/blog/q/c_interface_part_3.html#why-write-it-in-c), or to talk to a Q process from a C program. kdb+ supports all of this through its C API. A C function can be compiled into a shared library and loaded into a Q process with `2:`, and a standalone C program can create Q values and exchange them with Q processes by linking against KX's C API library.
 
 Everything that crosses between C and Q is a **Q object**, and working with Q objects is what the C API is all about. KX's header for it, `k.h`, is famously terse: a Q object is a `K`, a long atom is created with `kj`, a list with `ktn`, the elements of a long list are reached with the `kJ` macro, and an object is released with `r0`. Once learned, these names are quick to type, but they make code hard to read for anyone who has not learned them.
 
-This series uses the C interface from [QLib](https://github.com/jkane17/qlib), which wraps `k.h` with descriptive names, C types that mirror Q's types, and extra checking. The table below shows a few examples:
+This series uses the C interface from [qlib](https://github.com/jkane17/qlib), which wraps `k.h` with descriptive names, C types that mirror Q's types, and extra checking. The table below shows a few examples:
 
-| `k.h`        | QLib                       | Purpose                        |
+| `k.h`        | qlib                       | Purpose                        |
 | ------------ | -------------------------- | ------------------------------ |
 | `K`          | `QObj *`                   | A Q object                     |
 | `kj(x)`      | `qNewLong(x)`              | Create a long atom             |
@@ -23,7 +23,7 @@ In this first part, we look at the Q object itself: how it is laid out in memory
 
 ### Building the Examples
 
-The C interface requires a C23 compiler (`-std=c2x`), and either GCC or Clang, since `QObj` relies on a compiler extension (see [Size](#size)). Every example in this post is a complete program. To build one, compile it against the QLib headers, QLib's `libcdk.so` (built by running `./build.sh` in the QLib repository), and KX's C API library. On Linux, that looks like:
+The C interface requires a C23 compiler (`-std=c2x`), and either GCC or Clang, since `QObj` relies on a compiler extension (see [Size](#size)). Every example in this post is a complete program. To build one, compile it against the qlib headers, qlib's `libcdk.so` (built by running `./build.sh` in the qlib repository), and KX's C API library. On Linux, that looks like:
 
 ```bash
 gcc -std=c2x -I $QLIB/include example.c $QLIB/libcdk.so $QCLIB/c.o -lm -o example
@@ -34,7 +34,7 @@ where
 - `QLIB` - Path to qlib install (e.g. `/home/USER/.kx/mod/qlib`)
 - `QCLIB` - Path to KX's C API library (e.g. `/home/USER/.kx/c`)
 
-KX's C API library provides the kdb+ functions that the C interface calls, such as `kj` and `ktn`. It is not included with QLib, but is available from KX for each platform (see [C client for q](https://code.kx.com/q/interfaces/c-client-for-q/#two-sets-of-files)). On Linux and macOS it is `c.o`, or `e.o` for SSL/TLS support, which also requires OpenSSL. On Windows it is a DLL and its import library, such as `c.dll` and `c.lib`. Code that is loaded into a Q process as a shared library does not need the library, as the Q process provides those functions itself.
+KX's C API library provides the kdb+ functions that the C interface calls, such as `kj` and `ktn`. It is not included with qlib, but is available from KX for each platform (see [C client for q](https://code.kx.com/q/interfaces/c-client-for-q/#two-sets-of-files)). On Linux and macOS it is `c.o`, or `e.o` for SSL/TLS support, which also requires OpenSSL. On Windows it is a DLL and its import library, such as `c.dll` and `c.lib`. Code that is loaded into a Q process as a shared library does not need the library, as the Q process provides those functions itself.
 
 > Note: You will see `#include "q.h"` in examples below. `q.h` exists to make including all header files a single line in your source.
 

@@ -179,7 +179,7 @@ When you know the items up front, the simplest fix is to create the typed list d
 QObj *qCollapseMixedList(QObj *obj);
 ```
 
-> Note: The underlying function used in `qCollapseMixedList`, `vk`, is only provided by the Q executable, not by KX's standalone C API library (such as `c.o`). `qCollapseMixedList` can therefore only be used in code that runs inside a Q process, such as a shared library loaded with `2:`.
+> Note: The underlying function used in `qCollapseMixedList`, `vk`, is only provided by the Q executable, not by KX's standalone C API library (such as `c.o`). `qCollapseMixedList` can therefore only be used in code that runs inside a Q process, such as a shared library loaded with `2:` (see [Building a Shared Library in Part 3](https://jkane17.github.io/blog/q/c_interface_part_3.html#building-a-shared-library)).
 
 If every item is an atom of the same type, it returns a new simple list of that type and releases `obj`. Otherwise, it returns `obj` unchanged. This includes an empty list, items of different types, and items that are themselves lists, such as a list of strings. Either way it takes ownership of `obj`, so always carry on with the returned pointer:
 
@@ -914,4 +914,4 @@ In this part, we have moved from self-contained values to values built from othe
 
 ### Next Time
 
-Over these two parts, we have seen how to create and read most of Q's types from C, but every object has been built in one go, with a fixed length. In Part 3 (link does not exist yet), we look at more functions for working with lists, in particular how to add new items to an existing list. We then put everything together to build a shared library that can be loaded into a live Q session with `2:` and called from Q.
+Over these two parts, we have seen how to create and read most of Q's types from C, but every object has been built in one go, with a fixed length. In [Part 3](https://jkane17.github.io/blog/q/c_interface_part_3.html), we look at more functions for working with lists, in particular how to [add new items to an existing list](https://jkane17.github.io/blog/q/c_interface_part_3.html#adding-elements-to-lists). We then put everything together to [build a shared library](https://jkane17.github.io/blog/q/c_interface_part_3.html#building-a-shared-library) that can be loaded into a live Q session with `2:` and called from Q.

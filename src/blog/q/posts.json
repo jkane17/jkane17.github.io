@@ -1,5 +1,11 @@
 [
   {
+    "slug": "c_interface_part_3",
+    "title": "C Interface for Q - Part 3",
+    "date": "Nov 26, 2026",
+    "description": "Grow lists from C by appending to them, then build a shared library that Q can load and call."
+  },
+  {
     "slug": "c_interface_part_2",
     "title": "C Interface for Q - Part 2",
     "date": "Oct 19, 2026",
