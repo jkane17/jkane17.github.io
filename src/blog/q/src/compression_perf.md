@@ -275,7 +275,7 @@ lvl compFactor writeTime readTime
 
 To better understand these trends, the following graph illustrates the relationship between the algorithm level and the performance metrics:
 
-![Changing Level Performance of the zstd Algorithm for a List of 10,000 Longs (LBS = 17)](./images/longs_alg5_lbs17.png "Changing Level Performance of the zstd Algorithm for a List of 10,000 Longs (LBS = 17)") 
+![Changing Level Performance of the zstd Algorithm for a List of 10,000 Longs (LBS = 17)](./images/longs_alg5_lbs17.webp "Changing Level Performance of the zstd Algorithm for a List of 10,000 Longs (LBS = 17)") 
 
 ### Observations
 
@@ -314,7 +314,7 @@ lbs compFactor writeTime readTime
 
 The graph below visualizes how the compression factor, write time, and read time vary with LBS:
 
-![Changing LBS Performance of the zstd Algorithm for a List of 10,000 Longs (Level = 18)](./images/longs_alg5_lvl18.png "Changing LBS Performance of the zstd Algorithm for a List of 10,000 Longs (Level = 18)") 
+![Changing LBS Performance of the zstd Algorithm for a List of 10,000 Longs (Level = 18)](./images/longs_alg5_lvl18.webp "Changing LBS Performance of the zstd Algorithm for a List of 10,000 Longs (Level = 18)") 
 
 ### Observations
 

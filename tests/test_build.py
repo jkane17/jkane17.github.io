@@ -74,5 +74,28 @@ class ArticleMetadataTests(unittest.TestCase):
         self.assertIn('type="application/rss+xml"', (out / "index.html").read_text())
 
 
+class MathJaxTests(unittest.TestCase):
+    SCRIPT = '<!-- MathJax -->\n<script async src="https://cdn.example/MathJax.js?config=TeX"></script>'
+
+    def build_page(self, body, script=SCRIPT):
+        with tempfile.TemporaryDirectory() as temp, patch.object(build, "OUT", Path(temp)):
+            page = Path(temp) / "page.html"
+            page.write_text(f"<head>{script}</head><body><main>{body}</main></body>")
+            build.remove_unused_mathjax(Path(temp))
+            return page.read_text()
+
+    def test_kept_only_when_maths_appears_outside_code(self):
+        for body in (r"<p>\(x\)</p>", r"<p>\[x\]</p>", "<p>$$x$$</p>", r"<p>\begin{align}</p>", "<math></math>"):
+            with self.subTest(body=body):
+                self.assertIn("MathJax.js", self.build_page(body))
+        for body in ("<p>Text</p>", r"<pre><code>a\[0\]</code></pre>", r"<p><code>\(x\)</code></p>"):
+            with self.subTest(body=body):
+                self.assertNotIn("MathJax", self.build_page(body))
+
+    def test_unrecognised_script_tag_fails_the_build(self):
+        with self.assertRaises(SystemExit):
+            self.build_page("<p>Text</p>", "<script type='module' src='https://cdn.example/MathJax.js?x'></script>")
+
+
 if __name__ == "__main__":
     unittest.main()

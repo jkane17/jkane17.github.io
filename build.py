@@ -202,6 +202,7 @@ def build_books(books):
         print(f"  book  /blog/{name}/")
         add_book_navigation(OUT / "blog" / name)
         prepare_book_images(OUT / "blog" / name)
+        remove_unused_mathjax(OUT / "blog" / name)
         add_post_previews(book.parent / "src", OUT / "blog" / name, posts)
         add_article_support(OUT / "blog" / name, posts)
 
@@ -270,6 +271,24 @@ def add_book_navigation(book_out):
             sys.exit(f"error: {page.relative_to(OUT)}: expected one mdBook toolbar")
         content = content.replace(toolbar, toolbar + "\n" + navigation, 1)
         content = version_assets(content, page.relative_to(OUT))
+        page.write_text(content)
+
+
+CODE = re.compile(r"<(pre|code)\b.*?</\1>", re.DOTALL)
+MATHS = re.compile(r"\\\(|\\\[|\$\$|\\begin\{|<math\b")
+MATHJAX = re.compile(r'\s*<!-- MathJax -->\s*<script async src="[^"]*/MathJax\.js[^"]*"></script>')
+
+
+def remove_unused_mathjax(book_out):
+    """Load MathJax only on pages with maths. Like MathJax itself, ignore code."""
+    for page in book_out.rglob("*.html"):
+        content = page.read_text()
+        _, found, main = content.partition("<main>")
+        if not found or MATHS.search(CODE.sub("", main.partition("</main>")[0])):
+            continue
+        content, removed = MATHJAX.subn("", content)
+        if not removed and "/MathJax.js?" in content:
+            sys.exit(f"error: {page.relative_to(OUT)}: unrecognised MathJax script tag")
         page.write_text(content)
 
 
