@@ -158,7 +158,7 @@ main {
     margin: 2rem 0;
 }
 
-/* Preserve the existing flex layout of pages that had no main wrapper. */
+/* Used only by the About page: flex layout without the default main margins. */
 main.page-content {
     display: flex;
     flex-direction: column;
@@ -518,7 +518,6 @@ a:where(:not([class])):focus-visible {
     display: flex;
     justify-content: center;
     gap: 1.5rem;
-    /* margin-top: 1.5rem; */
     padding-top: 1rem;
 }
 

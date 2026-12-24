@@ -10,9 +10,12 @@
 - Adds a content hash to /assets/ URLs (e.g. /assets/nav.js?v=1a2b3c4d) so browsers
   never mix a cached old script or stylesheet with a newly deployed page.
 - Builds every mdBook under src/blog/ into _site/blog/<name>/.
+- Sizes article images and defers loading all but the first on each page.
+- Removes MathJax from book pages with no maths, and adds a support note to each article.
 - Generates article lists, sidebar summaries, RSS and a sitemap from posts.json.
 - Adds link-preview (Open Graph) tags to each blog post, using its metadata and first image as the
   preview picture (rendered to a 1200x630 JPEG, since not all sites accept WebP).
+- Adds the analytics script to every page.
 
 Used by both the deploy workflow and local_test.sh.
 """
@@ -56,7 +59,7 @@ def expand_includes(content, source):
 
 
 def mark_active_nav_link(content, url_path):
-    # Nav links are written as class="nav-link" data-path="/section/" in partials/nav.html
+    # Nav links are written as class="nav-link" data-path="/section/" in partials/nav-items.html
     nav_path = "/projects/" if url_path in {"/quill/", "/qlib/"} else url_path
     current = "page" if nav_path == url_path else "location"
     return content.replace(
