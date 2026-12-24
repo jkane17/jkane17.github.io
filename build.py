@@ -5,6 +5,7 @@
   index.html (so adding a page is just adding its directory).
 - Expands `<!-- @include path/to/partial.html -->` markers in those pages, so
   shared markup such as the nav and footer lives in one file under partials/.
+- Fills in each main page's link-preview tags from its title, description and canonical URL.
 - Marks the current page's nav link and fills in the footer year.
 - Adds a content hash to /assets/ URLs (e.g. /assets/nav.js?v=1a2b3c4d) so browsers
   never mix a cached old script or stylesheet with a newly deployed page.
@@ -42,7 +43,7 @@ EXCLUDED_DIRS = {"src", "partials"}
 INCLUDE = re.compile(r"^([ \t]*)<!--\s*@include\s+(\S+)\s*-->[ \t]*$", re.MULTILINE)
 
 
-def expand_includes(html, source):
+def expand_includes(content, source):
     def replace(match):
         indent, rel = match.groups()
         partial = ROOT / rel
@@ -51,27 +52,44 @@ def expand_includes(html, source):
         lines = expand_includes(partial.read_text(), rel).rstrip("\n").split("\n")
         return "\n".join(indent + line if line else line for line in lines)
 
-    return INCLUDE.sub(replace, html)
+    return INCLUDE.sub(replace, content)
 
 
-def mark_active_nav_link(html, url_path):
+def mark_active_nav_link(content, url_path):
     # Nav links are written as class="nav-link" data-path="/section/" in partials/nav.html
     nav_path = "/projects/" if url_path in {"/quill/", "/qlib/"} else url_path
     current = "page" if nav_path == url_path else "location"
-    return html.replace(
+    return content.replace(
         f'class="nav-link" data-path="{nav_path}"',
         f'class="nav-link active" aria-current="{current}" data-path="{nav_path}"',
     )
 
 
-def fill_year(html):
-    return html.replace('<span id="year"></span>', f'<span id="year">{datetime.date.today().year}</span>')
+HEAD_FIELDS = {
+    "title": re.compile(r"<title>([^<]*)</title>"),
+    "description": re.compile(r'<meta name="description" content="([^"]*)"'),
+    "canonical": re.compile(r'<link rel="canonical" href="([^"]*)"'),
+}
+
+
+def fill_head(content, source):
+    """Fill the link-preview tags in partials/head.html from the page's own metadata."""
+    for field, pattern in HEAD_FIELDS.items():
+        match = pattern.search(content)
+        if not match:
+            sys.exit(f"error: {source}: missing {field}")
+        content = content.replace("{{" + field + "}}", html.escape(html.unescape(match.group(1))))
+    return content
+
+
+def fill_year(content):
+    return content.replace('<span id="year"></span>', f'<span id="year">{datetime.date.today().year}</span>')
 
 
 ASSET_URL = re.compile(r'((?:src|href)=")(/assets/[^"?#]+)(")')
 
 
-def version_assets(html, source):
+def version_assets(content, source):
     def replace(match):
         before, url, after = match.groups()
         asset = OUT / url.lstrip("/")
@@ -80,7 +98,7 @@ def version_assets(html, source):
         digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:8]
         return f"{before}{url}?v={digest}{after}"
 
-    return ASSET_URL.sub(replace, html)
+    return ASSET_URL.sub(replace, content)
 
 
 def page_dirs():
@@ -106,12 +124,13 @@ def build_pages():
         rel = page.relative_to(OUT)
         url_path = "/" + str(rel.parent) + "/" if rel.name == "index.html" else "/" + str(rel)
         url_path = url_path.replace("/./", "/")
-        html = page.read_text()
-        html = expand_includes(html, rel)
-        html = mark_active_nav_link(html, url_path)
-        html = fill_year(html)
-        html = version_assets(html, rel)
-        page.write_text(html)
+        content = page.read_text()
+        content = expand_includes(content, rel)
+        content = fill_head(content, rel)
+        content = mark_active_nav_link(content, url_path)
+        content = fill_year(content)
+        content = version_assets(content, rel)
+        page.write_text(content)
         print(f"  page  {url_path}")
 
 

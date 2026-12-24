@@ -97,5 +97,18 @@ class MathJaxTests(unittest.TestCase):
             self.build_page("<p>Text</p>", "<script type='module' src='https://cdn.example/MathJax.js?x'></script>")
 
 
+class PageHeadTests(unittest.TestCase):
+    PAGE = ('<title>Q & C</title><meta name="description" content="Say &quot;hi&quot;" />'
+            '<link rel="canonical" href="https://example.com/a/" />')
+
+    def test_preview_fields_come_from_the_page_and_are_escaped_once(self):
+        result = build.fill_head(self.PAGE + "{{title}}|{{description}}|{{canonical}}", "page")
+        self.assertTrue(result.endswith("Q &amp; C|Say &quot;hi&quot;|https://example.com/a/"))
+
+    def test_missing_field_fails_the_build(self):
+        with self.assertRaises(SystemExit):
+            build.fill_head("<title>Only a title</title>", "page")
+
+
 if __name__ == "__main__":
     unittest.main()

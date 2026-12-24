@@ -8,7 +8,6 @@
     /* Colors */
     --primary: #6366f1;
     --primary-light: #818cf8;
-    --primary-dark: #4f46e5;
     --accent: #ec4899;
     --text: #1f2937;
     --text-light: #6b7280;
@@ -28,12 +27,6 @@
     --primary-tint: color-mix(in srgb, var(--primary) 10%, transparent);
     --primary-tint-strong: color-mix(in srgb, var(--primary) 15%, transparent);
     --primary-glow: color-mix(in srgb, var(--primary) 30%, transparent);
-
-    /* Note boxes */
-    --note-bg: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-    --note-border: #f59e0b;
-    --note-heading: #92400e;
-    --note-text: #78350f;
 
     /* Gradients */
     --bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
@@ -58,7 +51,6 @@
     --shadow-xl: 0 12px 28px rgba(0, 0, 0, 0.12);
 
     /* Border Radius */
-    --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
     --radius-xl: 1rem;
@@ -67,7 +59,6 @@
 html.dark-theme {
     --primary: #818cf8;
     --primary-light: #a5b4fc;
-    --primary-dark: #6366f1;
     --accent: #f472b6;
     --text: #e5e7eb;
     --text-light: #9ca3af;
@@ -77,10 +68,6 @@ html.dark-theme {
     --link: #a5b4fc;
     --link-hover: #c7d2fe;
     --bg-gradient: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-    --note-bg: linear-gradient(135deg, #92400e 0%, #b45309 100%);
-    --note-border: #fcd34d;
-    --note-heading: #fef3c7;
-    --note-text: #fef3c7;
 }
 
 body {
@@ -490,12 +477,10 @@ a:where(:not([class])):focus-visible {
 }
 
 /* Card Type Variants */
-.blog-card,
 .qlib-card {
     border-top: 3px solid #3b82f6;
 }
 
-.blog-card:hover,
 .qlib-card:hover {
     border-top-color: #1d4ed8;
 }
@@ -853,25 +838,6 @@ a.blog-category:hover .category-cta {
 /* Placeholder cards (not links) shouldn't look clickable */
 div.blog-category .category-cta {
     color: var(--text-light);
-}
-
-/* Info/Note Boxes */
-.recent-note {
-    background: var(--note-bg);
-    padding: var(--spacing-lg);
-    border-radius: var(--radius-lg);
-    margin-top: var(--spacing-xl);
-    border-left: 4px solid var(--note-border);
-}
-
-.recent-note strong {
-    color: var(--note-heading);
-}
-
-.recent-note p {
-    color: var(--note-text);
-    font-size: 0.95rem;
-    margin: 0;
 }
 
 /* Support page */

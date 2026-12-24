@@ -45,8 +45,9 @@ async function refreshQuillDownloads() {
         document.getElementById("quill-release-status").textContent =
             `Latest release: ${release.tag_name}${release.prerelease ? " (pre-release)" : ""}.`;
     } catch {
-        document.getElementById("quill-release-status").textContent =
-            "Downloads for v0.1.0-beta.4 (pre-release). Unable to check for updates; see All releases for the latest version.";
+        // The HTML already names the fallback version, so keep it in one place.
+        document.getElementById("quill-release-status").textContent +=
+            " Unable to check for updates; see All releases for the latest version.";
     } finally {
         clearTimeout(timeout);
     }
