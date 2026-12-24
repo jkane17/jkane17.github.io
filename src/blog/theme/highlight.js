@@ -480,12 +480,12 @@ match:[/\bclass/,/\s+/,t,/\s*/,/\(\s*/,t,/\s*\)/]},{match:[/\bclass/,/\s+/,t]}],
 scope:{1:"keyword",3:"title.class",6:"title.class.inherited"}},{
 className:"meta",begin:/^[\t ]*@/,end:/(?=#)|$/,contains:[u,p,c]}]}},
 grmr_q:e=>({name:"q",aliases:["k","kdb"],keywords:{
-$pattern:/(`?)[A-Za-z0-9_]+\b/,
+$pattern:/[`.]?[A-Za-z0-9_]+\b/,
 keyword:"abs acos aj aj0 ajf ajf0 all and any asc asin asof atan attr avg avgs bin binr ceiling cols cor cos count cov cross csv cut delete deltas desc dev differ distinct div do dsave each ej ema enlist eval except exec exit exp fby fills first fkeys flip floor get getenv group gtime hclose hcount hdel hopen hsym iasc idesc if ij ijf in insert inter inv key keys last like lj ljf load log lower lsq ltime ltrim mavg max maxs mcount md5 mdev med meta min mins mmax mmin mmu mod msum neg next not null or over parse peach pj prd prds prev prior rand rank ratios raze read0 read1 reciprocal reval reverse rload rotate rsave rtrim save scan scov sdev select set setenv show signum sin sqrt ss ssr string sublist sum sums sv svar system tables tan til trim type uj ujf ungroup union update upper upsert value var view views vs wavg where while within wj wj1 wsum xasc xbar xcol xcols xdesc xexp xgroup xkey xlog xprev xrank from by",
 literal:"0b 1b"},contains:[{className:"comment",begin:/(^|\s)\//,end:/$/,
 relevance:0},e.QUOTE_STRING_MODE,{className:"built_in",
 begin:/\.[hjmQzq]\.[a-zA-Z][a-zA-Z0-9]*/},{className:"symbol",
-begin:/`([\w.:]*:[\w.:/]*|[\w.:]*)/},{className:"literal",begin:/\b[01]b\b/},{
+begin:/`([\w.:]*:[\w.:/]*|[\w.:]*)/},{className:"literal",begin:/\b[01]+b\b/},{
 className:"number",begin:/\b(\d+(\.\d+)?(e[+-]?\d+)?[efhij]?|0[NnWw][efhij]?)\b/
 },e.C_NUMBER_MODE]})});const ge=ne;for(const e of Object.keys(de)){
 const n=e.replace("grmr_","").replace("_","-");ge.registerLanguage(n,de[e])}

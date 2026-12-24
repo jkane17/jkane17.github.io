@@ -8,7 +8,8 @@ Category: enterprise, functional, database
 
 export default function(hljs) {
   const KEYWORDS = {
-    $pattern: /(`?)[A-Za-z0-9_]+\b/,
+    // Include a leading dot so names in a namespace (clap.parse) are not read as keywords
+    $pattern: /[`.]?[A-Za-z0-9_]+\b/,
     keyword:
       'abs acos aj aj0 ajf ajf0 all and any asc asin asof atan attr avg avgs ' +
       'bin binr ceiling cols cor cos count cov cross csv cut delete deltas desc ' +
@@ -51,10 +52,10 @@ export default function(hljs) {
         className: 'symbol',
         begin: /`([\w.:]*:[\w.:/]*|[\w.:]*)/
       },
-      // Boolean literals
+      // Boolean atoms and lists (0b, 101b)
       {
         className: 'literal',
-        begin: /\b[01]b\b/
+        begin: /\b[01]+b\b/
       },
       // Numbers with Q-specific suffixes and special values
       {
