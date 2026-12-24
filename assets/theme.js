@@ -93,9 +93,20 @@ const ThemeManager = {
             }
         });
     },
+
+    /**
+     * Pages restored by Back/Forward do not rerun scripts, so pick up any theme
+     * chosen on another page in the meantime
+     */
+    watchPageRestore() {
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) this.applyTheme(this.getSaved());
+        });
+    },
 };
 
 // Apply the saved theme immediately. This script is loaded without defer in <head>
 // so the theme is set before first paint, avoiding a flash of the wrong theme.
 ThemeManager.applyTheme(ThemeManager.getSaved());
 ThemeManager.watchSystemTheme();
+ThemeManager.watchPageRestore();
